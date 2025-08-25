@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - AI Story Dungeon</title>
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/auth.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="auth-title">USER REGISTRATION</h1>
+        <p class="auth-subtitle">Create a new account to begin your journey</p>
+      </div>
+      
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="reg_username">USERNAME</label>
+          <input type="text" id="reg_username" name="username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="reg_password">PASSWORD</label>
+          <input type="password" id="reg_password" name="password" required autocomplete="new-password" minlength="6">
+          <small class="text-muted">Minimum 6 characters required</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="reg_password_confirm">CONFIRM PASSWORD</label>
+          <input type="password" id="reg_password_confirm" name="passwordConfirm" required autocomplete="new-password">
+        </div>
+        
+        <button type="submit" class="btn">CREATE ACCOUNT</button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="/login" class="auth-link">LOGIN HERE</a></p>
+      </div>
+    </div>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

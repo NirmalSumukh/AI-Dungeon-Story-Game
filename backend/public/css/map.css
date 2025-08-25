@@ -1,0 +1,106 @@
+/* Map visualization styles */
+.map-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  height: calc(100vh - 200px);
+}
+
+#miniMap {
+  background: var(--bg-primary);
+  border: 2px solid var(--panel-border);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+#miniMap::before {
+  content: '> DUNGEON MAP';
+  position: absolute;
+  top: -2px;
+  left: 16px;
+  background: var(--panel-bg);
+  color: var(--accent-primary);
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  letter-spacing: 1px;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  height: 200px;
+  margin-top: 20px;
+}
+
+.map-cell {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--panel-border);
+  border-radius: 2px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.map-cell.visited {
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+}
+
+.map-cell.current {
+  background: var(--text-accent);
+  animation: currentRoom 2s ease-in-out infinite;
+}
+
+@keyframes currentRoom {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.map-legend {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  margin-right: 12px;
+  border: 1px solid var(--panel-border);
+}
+
+.map-info {
+  background: var(--panel-bg);
+  border-radius: var(--border-radius);
+  padding: 20px;
+}
+
+.room-details {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--accent-primary);
+}
+
+/* Responsive Map */
+@media (max-width: 1024px) {
+  .map-container {
+    grid-template-columns: 1fr;
+  }
+  
+  #miniMap {
+    height: 300px;
+  }
+}

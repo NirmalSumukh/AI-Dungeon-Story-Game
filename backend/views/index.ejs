@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Story Dungeon - Endless Adventures Await</title>
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/game.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container" style="padding-top: 40px;">
+    <!-- Hero Section -->
+    <section class="panel text-center" style="background: linear-gradient(135deg, var(--panel-bg) 0%, var(--bg-tertiary) 100%);">
+      <h1 style="font-size: 3rem; margin-bottom: 1rem;">⚔️ AI STORY DUNGEON</h1>
+      <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">
+        Experience infinite adventures powered by artificial intelligence.<br>
+        Every playthrough tells a unique story shaped by your choices.
+      </p>
+      
+      <% if (user) { %>
+        <div style="display: flex; gap: 16px; justify-content: center; align-items: center; margin-bottom: 2rem;">
+          <a href="/game" class="btn">🎮 ENTER DUNGEON</a>
+          <a href="/profile" class="btn btn-secondary">👤 VIEW PROFILE</a>
+        </div>
+        <p style="color: var(--text-accent);">Welcome back, <%= user.username %>!</p>
+      <% } else { %>
+        <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 2rem;">
+          <a href="/register" class="btn">🚀 START ADVENTURE</a>
+          <a href="/login" class="btn btn-secondary">🔑 LOGIN</a>
+        </div>
+      <% } %>
+    </section>
+    
+    <!-- Features Grid -->
+    <div class="grid grid-3" style="margin-top: 40px;">
+      <div class="panel text-center">
+        <h3 style="color: var(--accent-primary);">🤖 AI-POWERED</h3>
+        <p>Advanced language models create dynamic narratives, characters, and scenarios that adapt to your choices in real-time.</p>
+      </div>
+      
+      <div class="panel text-center">
+        <h3 style="color: var(--accent-primary);">🗺️ PROCEDURAL</h3>
+        <p>Explore endless dungeons with procedurally generated rooms, treasures, and challenges. No two adventures are alike.</p>
+      </div>
+      
+      <div class="panel text-center">
+        <h3 style="color: var(--accent-primary);">⚔️ INTERACTIVE</h3>
+        <p>Make meaningful choices that shape your story. Combat, exploration, and diplomacy all influence your journey.</p>
+      </div>
+    </div>
+    
+    <!-- Quick Start Demo -->
+    <section class="panel mt-4">
+      <h2 style="text-align: center; margin-bottom: 2rem;">🎯 QUICK DEMO</h2>
+      
+      <div class="grid grid-2">
+        <div>
+          <div id="scene" style="height: 200px;">
+            <% if (user) { %>
+              Press "START DEMO" to experience a quick taste of AI-generated storytelling.
+            <% } else { %>
+              Create an account or login to experience the full adventure system with save progress, character development, and personalized storylines.
+            <% } %>
+          </div>
+          
+          <div style="margin-top: 16px;">
+            <% if (user) { %>
+              <button id="startBtn" class="btn">▶️ START DEMO</button>
+            <% } else { %>
+              <a href="/login" class="btn">🔑 LOGIN TO PLAY</a>
+            <% } %>
+          </div>
+          
+          <div id="actions"></div>
+        </div>
+        
+        <div>
+          <h3>📜 ACTIVITY LOG</h3>
+          <div id="log" style="height: 200px;">
+            <p>System initialized...</p>
+            <p>AI narrative engine ready...</p>
+            <p>Waiting for user input...</p>
+          </div>
+          
+          <div style="margin-top: 16px;">
+            <h4>🎮 GAME FEATURES</h4>
+            <ul style="list-style: none; padding: 0; color: var(--text-secondary); font-size: 0.9rem;">
+              <li>✅ Real-time AI storytelling</li>
+              <li>✅ Character progression</li>
+              <li>✅ Inventory management</li>
+              <li>✅ Combat system</li>
+              <li>✅ Save/load progress</li>
+              <li>✅ Multiple game modes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Statistics -->
+    <section class="panel mt-4 text-center">
+      <h3 style="margin-bottom: 2rem;">📊 COMMUNITY STATS</h3>
+      
+      <div class="grid grid-4">
+        <div class="stat-item">
+          <div class="stat-label">REGISTERED ADVENTURERS</div>
+          <div class="stat-value">2,847</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">STORIES GENERATED</div>
+          <div class="stat-value">15,643</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">ROOMS EXPLORED</div>
+          <div class="stat-value">89,241</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">BATTLES FOUGHT</div>
+          <div class="stat-value">34,892</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/game.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

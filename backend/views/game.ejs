@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game - AI Story Dungeon</title>
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/game.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container" style="padding-top: 24px;">
+    <div class="game-container">
+      <section class="panel">
+        <h2>🎮 ADVENTURE TERMINAL</h2>
+        
+        <div id="scene">
+          <% if (user) { %>
+            Welcome, <%= user.username %>! Press START to begin your AI-generated adventure.
+          <% } else { %>
+            Please login to start your adventure.
+          <% } %>
+        </div>
+        
+        <div id="stats">
+          <div class="stat-item">
+            <div class="stat-label">HP</div>
+            <div class="stat-value" id="hp-value">?</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">LOCATION</div>
+            <div class="stat-value" id="location-value">?</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">ITEMS</div>
+            <div class="stat-value" id="items-count">?</div>
+          </div>
+        </div>
+        
+        <div style="margin: 20px 0;">
+          <% if (user) { %>
+            <button id="startBtn" class="btn">▶️ START ADVENTURE</button>
+            <button id="saveBtn" class="btn btn-secondary">💾 SAVE GAME</button>
+          <% } else { %>
+            <p class="text-center text-muted">
+              <a href="/login" class="auth-link">LOGIN</a> required to play
+            </p>
+          <% } %>
+        </div>
+        
+        <div id="actions"></div>
+        
+        <div style="margin-top: 24px;">
+          <h3>📜 ACTIVITY LOG</h3>
+          <div id="log"></div>
+        </div>
+      </section>
+      
+      <aside class="panel">
+        <h3>🗺️ QUICK MAP</h3>
+        <div id="miniMap">Map data will appear as you explore...</div>
+        
+        <div style="margin-top: 24px;">
+          <h4>⚡ QUICK ACTIONS</h4>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+            <button class="btn btn-secondary" onclick="useItem('potion')">🧪 USE POTION</button>
+            <button class="btn btn-secondary" onclick="showInventory()">🎒 INVENTORY</button>
+          </div>
+        </div>
+        
+        <div style="margin-top: 24px;">
+          <h4>💡 GAME TIPS</h4>
+          <ul style="list-style: none; padding: 0; color: var(--text-secondary); font-size: 0.9rem;">
+            <li>• Conserve potions for tough battles</li>
+            <li>• Explore thoroughly for hidden items</li>
+            <li>• Each choice shapes your story</li>
+            <li>• Every playthrough is unique</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/game.js"></script>
+  <script src="/static/js/map.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

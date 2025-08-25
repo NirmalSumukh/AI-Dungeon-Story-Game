@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - AI Story Dungeon</title>
+  <link href="/static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container" style="padding-top: 24px;">
+    <div class="grid grid-3">
+      <section class="panel">
+        <h2>👤 USER PROFILE</h2>
+        
+        <% if (user) { %>
+          <div class="form-group">
+            <label>USERNAME</label>
+            <input type="text" value="<%= user.username %>" disabled>
+          </div>
+          
+          <div class="form-group">
+            <label>MEMBER SINCE</label>
+            <input type="text" value="<%= new Date().toLocaleDateString() %>" disabled>
+          </div>
+          
+          <div class="form-group">
+            <label>TOTAL SESSIONS</label>
+            <input type="text" value="12" disabled>
+          </div>
+          
+          <button class="btn btn-secondary">📝 EDIT PROFILE</button>
+        <% } else { %>
+          <p class="text-center text-muted">Please <a href="/login" class="auth-link">login</a> to view your profile.</p>
+        <% } %>
+      </section>
+      
+      <section class="panel">
+        <h3>📊 GAME STATISTICS</h3>
+        
+        <div class="grid grid-2" style="margin-bottom: 20px;">
+          <div class="stat-item">
+            <div class="stat-label">ADVENTURES</div>
+            <div class="stat-value">7</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">VICTORIES</div>
+            <div class="stat-value">3</div>
+          </div>
+        </div>
+        
+        <div class="grid grid-2" style="margin-bottom: 20px;">
+          <div class="stat-item">
+            <div class="stat-label">ROOMS EXPLORED</div>
+            <div class="stat-value">234</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">BATTLES WON</div>
+            <div class="stat-value">45</div>
+          </div>
+        </div>
+        
+        <div class="progress-bar" style="margin-top: 20px;">
+          <label>EXPERIENCE LEVEL</label>
+          <div style="background: var(--bg-tertiary); border-radius: 4px; height: 20px; position: relative; margin-top: 8px;">
+            <div style="background: var(--accent-primary); height: 100%; width: 65%; border-radius: 4px;"></div>
+            <span style="position: absolute; top: 2px; left: 8px; font-size: 0.8rem; color: var(--bg-primary); font-weight: 700;">LEVEL 8</span>
+          </div>
+        </div>
+      </section>
+      
+      <section class="panel">
+        <h3>🏆 ACHIEVEMENTS</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="padding: 12px; background: var(--bg-tertiary); border-radius: 6px; border-left: 4px solid var(--accent-success);">
+            <strong>🗡️ First Blood</strong>
+            <p style="font-size: 0.9rem; margin: 4px 0 0 0; color: var(--text-secondary);">Defeat your first enemy</p>
+          </div>
+          
+          <div style="padding: 12px; background: var(--bg-tertiary); border-radius: 6px; border-left: 4px solid var(--accent-success);">
+            <strong>🚪 Explorer</strong>
+            <p style="font-size: 0.9rem; margin: 4px 0 0 0; color: var(--text-secondary);">Visit 10 different rooms</p>
+          </div>
+          
+          <div style="padding: 12px; background: var(--bg-tertiary); border-radius: 6px; border-left: 4px solid var(--accent-warning);">
+            <strong>💎 Treasure Hunter</strong>
+            <p style="font-size: 0.9rem; margin: 4px 0 0 0; color: var(--text-secondary);">Find your first treasure</p>
+          </div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+          <button class="btn btn-secondary">🎯 VIEW ALL ACHIEVEMENTS</button>
+        </div>
+      </section>
+    </div>
+    
+    <section class="panel mt-4">
+      <h3>🎮 RECENT ADVENTURES</h3>
+      
+      <div class="grid grid-2">
+        <div style="padding: 16px; background: var(--bg-tertiary); border-radius: 6px;">
+          <h4>🏰 The Dark Citadel</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Completed 2 hours ago</p>
+          <p style="font-size: 0.9rem; margin: 8px 0;">Status: <span style="color: var(--accent-success);">Victory</span></p>
+          <button class="btn btn-secondary" style="margin-top: 8px;">📜 VIEW DETAILS</button>
+        </div>
+        
+        <div style="padding: 16px; background: var(--bg-tertiary); border-radius: 6px;">
+          <h4>🌲 Whispering Woods</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Started yesterday</p>
+          <p style="font-size: 0.9rem; margin: 8px 0;">Status: <span style="color: var(--accent-warning);">In Progress</span></p>
+          <button class="btn btn-secondary" style="margin-top: 8px;">▶️ CONTINUE</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

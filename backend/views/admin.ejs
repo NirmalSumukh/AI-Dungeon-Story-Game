@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - AI Story Dungeon</title>
+  <link href="/static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main class="container" style="padding-top: 24px;">
+    <h1>🔧 ADMIN CONTROL PANEL</h1>
+    
+    <div class="grid grid-2">
+      <section class="panel">
+        <h2>📊 SYSTEM METRICS</h2>
+        
+        <div class="grid grid-2" style="margin-bottom: 20px;">
+          <div class="stat-item">
+            <div class="stat-label">ACTIVE USERS</div>
+            <div class="stat-value">127</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">GAMES PLAYED</div>
+            <div class="stat-value">1,542</div>
+          </div>
+        </div>
+        
+        <div class="grid grid-2">
+          <div class="stat-item">
+            <div class="stat-label">AI REQUESTS</div>
+            <div class="stat-value">8,234</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">SERVER UPTIME</div>
+            <div class="stat-value">99.8%</div>
+          </div>
+        </div>
+        
+        <button class="btn mt-4">📈 VIEW DETAILED ANALYTICS</button>
+      </section>
+      
+      <section class="panel">
+        <h3>👥 USER MANAGEMENT</h3>
+        
+        <div class="form-group">
+          <label>SEARCH USERS</label>
+          <input type="text" placeholder="Enter username...">
+        </div>
+        
+        <div style="margin: 20px 0;">
+          <button class="btn btn-secondary">👁️ VIEW ALL USERS</button>
+          <button class="btn btn-secondary">🔨 MODERATION QUEUE</button>
+        </div>
+        
+        <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 6px;">
+          <h4>Recent Registrations</h4>
+          <div style="font-size: 0.9rem; color: var(--text-secondary);">
+            <p>• user_123 - 2 minutes ago</p>
+            <p>• dungeonmaster - 15 minutes ago</p>
+            <p>• adventurer_42 - 1 hour ago</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    
+    <section class="panel mt-4">
+      <h3>🤖 AI CONFIGURATION</h3>
+      
+      <div class="grid grid-3">
+        <div>
+          <label>MODEL SELECTION</label>
+          <select>
+            <option>GPT-4o-mini</option>
+            <option>GPT-4</option>
+            <option>Claude-3</option>
+          </select>
+        </div>
+        
+        <div>
+          <label>TEMPERATURE</label>
+          <input type="range" min="0" max="1" step="0.1" value="0.9">
+        </div>
+        
+        <div>
+          <label>MAX TOKENS</label>
+          <input type="number" value="500">
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px;">
+        <button class="btn">💾 SAVE CONFIGURATION</button>
+        <button class="btn btn-secondary">🧪 TEST AI RESPONSE</button>
+      </div>
+    </section>
+    
+    <section class="panel mt-4">
+      <h3>⚠️ SYSTEM CONTROLS</h3>
+      
+      <div class="grid grid-4" style="gap: 12px;">
+        <button class="btn btn-secondary">🔄 RESTART SERVER</button>
+        <button class="btn btn-secondary">🗂️ BACKUP DATABASE</button>
+        <button class="btn btn-secondary">📊 GENERATE REPORTS</button>
+        <button class="btn btn-danger">🚨 EMERGENCY SHUTDOWN</button>
+      </div>
+      
+      <div style="margin-top: 20px; padding: 16px; background: var(--bg-tertiary); border-radius: 6px; border-left: 4px solid var(--accent-warning);">
+        <strong>⚠️ WARNING:</strong> These controls affect all users. Use with caution.
+      </div>
+    </section>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
