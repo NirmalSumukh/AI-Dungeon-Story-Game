@@ -116,4 +116,3 @@ ai-story-dungeon/
 </p>
 ```
 
-You can save above content as `README.md` on your local machine and upload to your repo. Let me know if you want me to prepare and send you the actual `.md` file to download.
