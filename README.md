@@ -109,10 +109,6 @@ ai-story-dungeon/
 
 ---
 
-## <span style="color:#6ab7ff;">📄 License</span>
-
-This project is licensed under the MIT License.
-
 ---
 
 <p style="font-family:'Roboto Mono', monospace; font-size:12px; text-align:center; margin-top:40px; color:#607d8b;">
